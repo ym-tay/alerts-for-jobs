@@ -44,6 +44,22 @@ def check():
     lines = [f"Read {len(items)} concours. Matching your keywords:"]
     lines += [f"- {it['title']} -> {it['url']}" for it in items if alerts.matches(it["title"] + " " + it["text"])]
     return "\n".join(lines), 200, {"Content-Type": "text/plain; charset=utf-8"}
+    
+@app.get("/test-email")
+def test_email():
+    if not RUN_KEY or request.args.get("key") != RUN_KEY:
+        abort(403)
+    if not alerts.MAIL_TO:
+        return "MAIL_TO is not set in Render's environment variables", 500
+    try:
+        token = alerts.access_token()
+        alerts.send_mail(token, "Concours alerts: test email",
+                         "<p>Hello! Sending from Render through the Gmail API works.</p>")
+    except Exception as e:
+        detail = getattr(getattr(e, "response", None), "text", "")
+        return f"Sending failed: {e!r}\n{detail}", 502, {"Content-Type": "text/plain; charset=utf-8"}
+    return f"Test email sent to {alerts.MAIL_TO}. Check that inbox (and spam)."
+
 
 
 @app.get("/run")
