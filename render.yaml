@@ -11,7 +11,7 @@ services:
       - key: EXCLUDE_KEYWORDS
         value: ""
       - key: MAIL_TO
-        sync: false
+        sync: true
       - key: RUN_KEY
         generateValue: true
       - key: GOOGLE_CLIENT_ID
