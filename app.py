@@ -30,6 +30,11 @@ def job():
 def home():
     return "concours-alerts is up"
 
+@app.get("/privacy")
+def privacy():
+    return "Concours alerts is a personal tool. It only emails its owner and shares no data with anyone."
+
+
 
 @app.get("/check")
 def check():
