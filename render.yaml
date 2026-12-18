@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: concours-alerts
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: KEYWORDS
+        value: informatique,développement,ingénieur d'état,technicien,data
+      - key: EXCLUDE_KEYWORDS
+        value: ""
+      - key: MAIL_TO
+        sync: false
+      - key: RUN_KEY
+        generateValue: true
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REFRESH_TOKEN
+        sync: false
