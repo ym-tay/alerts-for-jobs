@@ -1,16 +1,5 @@
 # Concours alerts (emploi-public.ma → your inbox)
-
-Once a day this reads the latest concours on emploi-public.ma, keeps only the
-ones that contain your keywords, and emails you the new ones from your spare
-Gmail. Everything here is free.
-
-**Why the Gmail API and not SMTP?** Render's free web services block outbound
-SMTP ports (25, 465, 587), so `smtplib` with an app password fails there. The
-Gmail API sends over HTTPS, which works, and it costs nothing.
-
-**How it avoids sending the same concours twice:** before sending, it reads
-your past alert emails (subject starts with `[Concours alert]`) and skips any
-concours already listed. No database or disk is needed.
+aka a scraper and an email sender but sadly the site can only be accessed from morocco so i can't host it on render for it to be always there. as of now it works using the system task scheduler. i will 100% switch to linux in about a week? yeah most likely
 
 ## Files
 
