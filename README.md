@@ -1,3 +1,8 @@
+# Note
+well turns out, i need to learn scripting more effectively if I wanted to do this system thing correctly. what a suprise right???????? anyway,
+I did the pic today, nothing can explain me more ten a cat in a tie.
+might need to rename this as rssflux has almost nothing to do with this right now as it's more of a scraping and api project right now... thinking of this, i need to remake this whole thing too, the work and grid continue to the never ending cycle it is.
+
 # Concours alerts (emploi-public.ma → your inbox)
 aka a scraper and an email sender but sadly the site can only be accessed from morocco so i can't host it on render for it to be always there. as of now it works using the system task scheduler. i will 100% switch to linux in about a week? yeah most likely
 
